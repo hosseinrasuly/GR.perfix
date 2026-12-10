@@ -1,0 +1,165 @@
+/* Vazirmatn: فارسی و لاتین یازیسی اوچون یئرلی فونت. */
+@font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+
+/* اساس گؤرونوش: رنگ‌لر، یازی و یئرلشمه. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f2fa,#100d18);--paper:light-dark(#fffdff,#1c1629);--soft:light-dark(#f2eef9,#241b33);
+  --ink:light-dark(#241936,#f5effd);--muted:light-dark(#5e536f,#c8bdd6);--line:light-dark(#ddd4ea,#493b5c);
+  --blue:light-dark(#6234a4,#c7a6ff);--accent-ink:light-dark(#54288e,#dcc7ff);--tint:light-dark(#eee4fc,#322047);
+  --on:light-dark(#fff,#201135);--danger:light-dark(#ab2436,#ff929d);
+  --violet:#32174d;--deep-violet:#1d102e;--ice:#b7edf3;--lilac:#d8c2f4;--night-ink:#fcf8ff;
+  --term:#241a30;--term-line:#584469;--term-text:#f8efff;--term-muted:#ddcce9;--term-accent:#e0c3ff;
+  --mono:ui-monospace,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gap-font,Tahoma,system-ui,sans-serif);font-size:14px;line-height:1.65}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button,input,select,textarea,summary{outline-offset:3px} :focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}svg.icon{width:19px;height:19px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.wrap{max-width:1144px;margin:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--tint);border:1px solid color-mix(in srgb,var(--blue) 21%,var(--line));border-radius:20px;padding:20px}.hero-content{position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--accent-ink);font-weight:750;font-family:var(--mono);font-size:12px;letter-spacing:.11em}.eyebrow::before,.status-dot{content:'';background:var(--blue);border-radius:50%;width:7px;height:7px;flex:none}.hero h1{font-size:clamp(25px,5.6vw,37px);line-height:1.45;letter-spacing:-.035em;margin:5px 0 6px}.hero p{color:var(--muted);font-size:13px}.hero-art{display:none;position:absolute;inset-inline-end:-2px;top:0;height:100%;width:300px;color:var(--blue);opacity:.36;pointer-events:none}.chips{display:flex;gap:6px;direction:ltr;justify-content:flex-end;margin-top:14px}.chip{background:var(--paper);border:1px solid color-mix(in srgb,var(--blue) 23%,var(--line));color:var(--accent-ink);border-radius:8px;font:700 12px/1 var(--mono);padding:6px 8px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}.tab{min-width:0;min-height:44px;border:1px solid transparent;background:none;border-radius:10px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 2px;font-size:12px;font-weight:700;white-space:nowrap}.tab .icon{width:15px;height:15px}.tab[aria-pressed=true]{background:var(--tint);border-color:color-mix(in srgb,var(--blue) 19%,var(--line));color:var(--accent-ink)}
+.workspace{display:grid;gap:12px;align-items:start}.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.card-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}.badge-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;background:var(--tint);border:1px solid color-mix(in srgb,var(--blue) 17%,var(--line));color:var(--accent-ink);border-radius:11px}.card-head h2{font-size:17px;line-height:1.4}.card-head p{font-size:12px;color:var(--muted);margin-top:2px}.field{margin:0 0 11px}.field label,.field>span:first-child{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.optional{font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:3px}.input{width:100%;min-height:45px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:8px 11px;font-size:16px}.input::placeholder{color:var(--muted);opacity:.78}.input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}.input.mono{text-align:left}.input.textline{unicode-bidi:plaintext;text-align:start}textarea.input{min-height:104px;resize:vertical;display:block}select.input{font-size:16px}.help{font-size:12px;color:var(--muted);margin:5px 0 0}.row2{display:grid;gap:0 10px;grid-template-columns:1fr 1fr}.row2>.field{min-width:0}.btn{min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;background:var(--paper);font-size:13px;font-weight:700;color:var(--ink)}.btn .icon{width:16px;height:16px}.primary{width:100%;background:var(--blue);color:var(--on);border-color:transparent;margin-top:4px}.btn:active:not(:disabled){filter:brightness(.9)}.error{font-size:13px;color:var(--danger);margin:0 0 8px}
+.result{min-height:166px}.result:focus{outline:none}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.result-head h2{font-size:16px}.empty{display:grid;min-height:135px;place-items:center;text-align:center;padding:7px;color:var(--muted)}.empty .badge-icon{margin:0 auto 7px;width:42px;height:42px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}.empty p{font-size:12px}.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.stat{border:1px solid var(--line);background:var(--soft);border-radius:11px;padding:8px 10px;min-width:0}.stat:first-child{background:var(--tint)}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:16px;overflow-wrap:anywhere}.line-list{margin:0;border-top:1px solid var(--line)}.kv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.kv dt{color:var(--muted);flex:0 1 auto}.kv dd{margin:0;min-width:0;text-align:left;overflow-wrap:anywhere;font-weight:650}.kv .mono{font-size:12px}.kv:last-child{border-bottom:0}.kv.long{display:block}.kv.long dd{margin-top:3px}.result-note{font-size:12px;color:var(--muted);border-inline-start:2px solid var(--blue);padding-inline-start:8px;margin-top:12px}
+.outlist{display:grid;gap:6px;margin-top:8px}.out-item{display:flex;align-items:center;justify-content:space-between;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:7px 9px;min-width:0}.out-item>div{min-width:0}.out-item strong{display:block;font-size:13px;overflow-wrap:anywhere}.out-item span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.out-item .btn{flex:none;min-width:44px;padding:5px}.pager{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}.pager span{color:var(--muted);font-size:12px;text-align:center;overflow-wrap:anywhere}.history-entry{width:100%;min-height:48px;text-align:start;cursor:pointer;color:var(--ink)}.history-entry .icon{color:var(--muted)}.warn{border-color:color-mix(in srgb,var(--danger) 42%,var(--line));color:var(--danger)}.confirm-row{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.confirm-row p{margin-bottom:7px}.footer{display:flex;align-items:center;justify-content:center;gap:7px;min-height:32px;margin-top:9px;font-size:12px;color:var(--muted)}.footer .status-dot{width:6px;height:6px}
+#toast{position:fixed;z-index:3;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 14px;max-width:calc(100% - 24px);text-align:center;box-shadow:0 5px 18px #0002}#toast:empty{display:none}dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;max-width:min(520px,calc(100% - 24px));width:100%;padding:14px}dialog::backdrop{background:#0006}dialog .input{margin:8px 0}
+@media(min-width:500px){.hero-art{display:block}.hero-content{max-width:70%}.tab{font-size:13px}.tab .icon{width:17px;height:17px}}
+@media(min-width:760px){.wrap{padding:26px 30px 32px}.hero{padding:24px 27px}.tabs{margin:17px 0}.workspace{grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr);gap:16px}.card{padding:21px}.result .empty{min-height:208px}.hero-art{width:365px}.footer{justify-content:flex-start}}
+@media(max-width:370px){.tab .icon{display:none}.wrap{padding-inline:11px}.card,.hero{padding:13px}.row2{grid-template-columns:1fr}}
+/* روس بنؤوشه‌سی اساس رنگ‌دیر؛ آچیق گؤی بعضی یئرلری سئچدیر. */
+body{background:radial-gradient(ellipse 50rem 30rem at 95% 0,light-dark(#e9ddf8,#2c1a4070),transparent),var(--bg)}
+.hero{border-radius:16px;background:var(--tint);border-color:var(--line);padding-block:16px}.hero h1{font-weight:850}.hero-art{opacity:.55}.chips{margin-top:10px}.chip{border-radius:5px}.tabs{background:var(--soft)}.tab{gap:3px}.tab[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:transparent}.card{box-shadow:0 12px 36px light-dark(#44216d0e,#0003)}.result{background:var(--paper)}
+.terminal{margin:0 0 12px;border:1px solid var(--term-line);border-radius:11px;overflow:hidden;background:var(--term);color:var(--term-text);font-size:13px;scroll-margin-block:12px}.terminal:last-child{margin-bottom:0}.terminal-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#362452;border-bottom:1px solid var(--term-line)}.terminal-bar h3{font-size:13px;display:flex;gap:6px;align-items:center}.terminal-bar .icon{width:15px;height:15px;color:var(--term-accent)}.terminal-state{font:700 11px var(--mono);color:var(--term-accent);direction:ltr;white-space:nowrap}.terminal-idle{padding:14px 12px;margin:0;color:var(--term-muted)}.terminal-log{margin:0;padding:4px 10px;list-style:none;counter-reset:trace}.terminal-log li{counter-increment:trace;display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;padding:8px 0;border-bottom:1px solid #5b427c82}.terminal-log li:last-child{border:0}.terminal-log li::before{content:counter(trace,decimal-leading-zero);font:700 11px/1.8 var(--mono);color:var(--term-accent)}.terminal-log strong{font-weight:650}.terminal-log code{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;color:var(--term-accent);font:12px/1.55 var(--mono);overflow-wrap:anywhere;margin-top:3px;white-space:pre-wrap}.terminal-log small{display:block;color:var(--term-muted);font-size:12px;margin-top:3px}.terminal-log .bit-trace{white-space:pre}.term-scroll{display:block;overflow:auto;max-width:100%;padding-bottom:3px}.term-scroll:focus-visible{outline-color:var(--term-accent)}
+.guide{max-width:850px;margin:auto}.guide-intro{margin-bottom:14px;color:var(--muted)}.guide details{border:1px solid var(--line);border-radius:10px;background:var(--soft);margin:8px 0;overflow:hidden}.guide summary{cursor:pointer;min-height:44px;padding:10px 12px;font-weight:750;color:var(--accent-ink)}.guide summary:focus-visible{outline-offset:-3px}.guide-body{padding:0 12px 12px}.guide-body p+p,.guide-body dl,.guide-body ul{margin-top:8px}.guide-body ul{padding-inline-start:18px;margin-bottom:0}.guide-body pre{margin:8px 0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}.guide-body dt{font-weight:750}.guide-body dd{margin:0 0 8px;color:var(--muted)}.guide-body .btn{margin-top:8px}.guide :is(.mono,code){overflow-wrap:anywhere}
+@media(min-width:760px){.hero{padding:22px 27px}.tab{gap:6px}}
+.terminal-state,.terminal-log li::before{font-size:12px}
+.result:has(> .terminal:only-child){min-height:0}
+/* کلاس: درس‌لر، تمرین‌لر و ایلرله‌مه. */
+.wrap{max-width:1120px;padding-top:12px}.tabs{margin:0 0 12px;background:var(--paper);border-radius:14px}.tab{border-radius:10px}.practice-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.practice-nav .tab{padding-inline:12px;border-color:var(--line);background:var(--paper)}.practice-nav .tab[aria-pressed=true]{background:var(--tint);color:var(--accent-ink);border-color:var(--blue)}
+.class-banner{display:grid;align-items:center;gap:17px;padding:20px;margin-bottom:12px;border:1px solid #634481;border-radius:20px;color:var(--night-ink);background:radial-gradient(circle at 1px 1px,#e2c6ff26 1px,transparent 1.4px) left top/16px 16px,linear-gradient(108deg,#432261,var(--deep-violet) 64%);box-shadow:0 12px 24px #21133217}
+.class-banner h1{font-size:clamp(24px,5.5vw,40px);line-height:1.4;margin:4px 0 5px;font-weight:850}.class-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:750;color:var(--ice)}.class-kicker::before{content:'';width:13px;height:1px;background:currentColor}.class-banner p{color:var(--lilac);line-height:1.75}
+.class-side{min-width:0;display:grid;gap:7px}.prefix-sample{border:1px solid #77598f;border-radius:12px;background:#1b0e2bbf;padding:9px 10px}.sample-caption{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font:650 12px/1.2 var(--mono);color:var(--lilac)}.sample-caption b{color:var(--ice)}
+.sample-octets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;text-align:center}.sample-octets span{padding:5px 1px;border:1px solid #906eb4;border-radius:5px;background:#513275;color:var(--night-ink);font:700 14px/1.25 var(--mono)}.sample-octets span:nth-child(4){background:#203042;color:var(--ice);border-color:#6799a6}.sample-octets small{border-top:1px solid #906eb4;margin-top:2px;color:var(--lilac);font-size:11px}.sample-octets small:first-of-type{grid-column:span 3}.sample-octets small:last-child{border-color:#6799a6;color:var(--ice)}
+.course-meter{display:grid;gap:4px;font-size:12px;color:var(--night-ink);background:#1b0e2bbf;border:1px solid #77598f;border-radius:10px;padding:6px 10px}.course-meter progress{width:100%;height:5px;appearance:none;display:block;border:0;border-radius:12px;overflow:hidden;background:#5c4377;color:var(--ice)}.course-meter progress::-webkit-progress-bar{background:#5c4377}.course-meter progress::-webkit-progress-value{background:var(--ice)}.course-meter progress::-moz-progress-bar{background:var(--ice)}
+.class-grid{display:grid;gap:12px;align-items:start}.lesson-map{padding:0}.lesson-map summary{min-height:46px;padding:11px 15px;cursor:pointer;color:var(--accent-ink);font-weight:750}.lesson-map summary::marker{font-size:13px}.lesson-links{list-style:none;padding:0 8px 8px;margin:0;display:grid;gap:4px}.lesson-link{min-height:44px;width:100%;display:flex;align-items:center;gap:8px;text-align:start;padding:5px 8px;border-radius:12px;border:1px solid transparent;background:none;font-weight:700}.lesson-link[aria-current=true]{background:var(--tint);color:var(--accent-ink);border-color:var(--line)}.lesson-num{width:30px;height:30px;display:grid;place-items:center;flex:none;color:var(--accent-ink);background:var(--soft);border-radius:9px;font-size:13px}.lesson-link small{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.lesson{padding:17px;min-width:0}.lesson h2{font-size:clamp(21px,5vw,28px);line-height:1.45;margin:3px 0 6px}.lesson h2:focus{outline:none}.lesson-lead{color:var(--muted);line-height:1.8}.lesson-tag{color:var(--accent-ink);font-size:12px;font-weight:800}.lesson-visual{margin:14px 0;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px}.lesson-visual h3,.lesson-quiz h3{font-size:15px;margin-bottom:6px}.diagram-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;direction:ltr;margin:8px 0}.diagram-strip span{min-width:0;display:grid;justify-items:center;text-align:center;align-content:center;border-radius:10px;background:var(--paper);border:1px solid var(--line);padding:7px 3px;color:var(--ink);overflow-wrap:anywhere}.diagram-strip span:first-child{background:var(--tint);color:var(--accent-ink)}.diagram-strip b{font:700 14px var(--mono);direction:ltr;max-width:100%}.diagram-strip small{font-size:12px;direction:rtl}.prefix-choices{display:flex;gap:6px;flex-wrap:wrap}.prefix-choices .btn{min-height:44px;font-family:var(--mono);direction:ltr}.prefix-choices [aria-pressed=true]{color:var(--on);background:var(--blue);border-color:transparent}.lesson-points{margin:12px 0;padding-inline-start:23px}.lesson-points li+li{margin-top:6px}.lesson-points li::marker{color:var(--blue);font-weight:700}.lesson-quiz{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.answer-options{display:grid;gap:6px;margin-top:8px}.answer-options .btn{justify-content:flex-start;text-align:start;min-height:44px}.answer-options [aria-pressed=true]{border-color:var(--blue);background:var(--tint);color:var(--accent-ink)}.feedback{margin-top:8px;padding:8px 10px;border-inline-start:3px solid var(--blue);border-radius:6px;background:var(--soft)}.feedback:not(.is-right){border-color:var(--muted)}.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lesson-actions .primary{width:auto;margin:0}.bit-grid{display:grid;direction:ltr;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin-top:10px}.bit-grid i{height:15px;border-radius:3px;background:var(--line)}.bit-grid i.is-network{background:var(--blue)}#bits-count{font-size:13px;color:var(--muted)}.lesson-actions .btn{min-height:44px}.lesson-end{color:var(--accent-ink);font-weight:700}
+@media(min-width:760px){.wrap{padding-top:18px}.class-banner{grid-template-columns:minmax(0,1fr) minmax(224px,30%);padding:24px 28px;margin-bottom:16px}.class-grid{grid-template-columns:246px minmax(0,1fr);gap:16px}.lesson{padding:24px}.lesson-map{position:sticky;top:12px}.lesson-map summary{list-style:none;cursor:default}.lesson-map summary::-webkit-details-marker{display:none}.answer-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:355px){.tab .icon{display:none}.class-banner,.lesson{padding:14px}}
+/* اثرین ایمضاسی: اورتادا ایکی بایت، قیراغلاردا نازیک یول. */
+.closing{
+  display:grid;justify-items:center;gap:10px;text-align:center;
+  margin-block-start:30px;padding-block-start:18px;border-block-start:1px solid var(--line);
+}
+.closing .footer{justify-content:center;min-height:24px;margin:0}
+.maker-mark{
+  display:grid;justify-items:center;gap:4px;inline-size:min(234px,100%);min-height:44px;
+  padding:8px 12px;border:0;border-radius:12px;background:none;text-align:center;
+}
+.mark-label{color:var(--muted);font-size:12px;font-weight:680;line-height:1.4}
+.mark-name{color:var(--ink);font-size:clamp(20px,4vw,24px);font-weight:820;line-height:1.45}
+.mark-name[lang=en]{letter-spacing:-.035em}
+.mark-code{
+  display:grid;justify-items:center;gap:8px;inline-size:100%;margin-block-start:2px;
+  color:var(--accent-ink);font-family:var(--mono);
+}
+.mark-route{
+  display:grid;inline-size:100%;grid-template-columns:minmax(0,1fr) 50px 16px 50px minmax(0,1fr);
+  column-gap:5px;align-items:start;
+}
+.mark-rail{position:relative;display:flex;align-items:center;margin-block-start:8px;color:var(--line)}
+.mark-rail:last-child{direction:rtl}
+.mark-rail::before{content:'';width:5px;height:5px;flex:none;border:1px solid var(--blue);border-radius:50%}
+.mark-rail::after{content:'';flex:1;border-block-start:1px solid currentColor}
+.mark-octet{display:grid;justify-items:center;gap:4px;font-size:15px;font-weight:750;line-height:18px}
+.mark-slash{color:var(--blue);font-size:16px;line-height:18px}
+.mark-bits{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:100%}
+.mark-bits i{height:5px;border:1px solid var(--line);border-radius:1px}
+.mark-bits .on{border-color:transparent;background:var(--blue)}
+.mark-formats{display:grid;grid-template-columns:5ch 2ch 5ch;align-items:center;gap:3px;color:var(--muted);font-size:10px;line-height:16px;letter-spacing:.06em}
+.mark-formats span{border-radius:4px}
+.mark-swap{color:var(--accent-ink);font-size:13px}
+.maker-mark[aria-pressed=false] .mark-hex{background:var(--tint);color:var(--accent-ink);font-weight:750}
+.maker-mark[aria-pressed=true] .mark-ascii{background:light-dark(#e4f3f6,#1c303d);color:light-dark(#245663,var(--ice));font-weight:750}
+.maker-mark[aria-pressed=true] .mark-route{color:light-dark(#245663,var(--ice))}
+.maker-mark[aria-pressed=true] .mark-bits .on{background:light-dark(#347482,var(--ice))}
+.maker-mark:is(:hover,:focus-visible) .mark-rail{color:var(--blue)}
+.signature-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ایشیق یول‌لاردان اورتایا گلیر؛ سونرا بیت‌لر تَرپَنیر و آد گؤرونور. */
+.maker-mark{--signal:var(--blue)}
+.maker-mark[aria-pressed=true]{--signal:light-dark(#347482,var(--ice))}
+.mark-signal{
+  position:absolute;inset-block-start:1px;inset-inline-start:0;width:5px;height:5px;
+  border-radius:50%;background:var(--signal);opacity:0;pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference){
+  .is-signaling .mark-signal{animation:signature-signal 280ms ease-out}
+  .is-signaling .mark-bits i{animation:signature-bit 165ms ease-out 220ms}
+  .is-signaling .mark-bits i:nth-child(n+3){animation-delay:250ms}
+  .is-signaling .mark-bits i:nth-child(n+5){animation-delay:280ms}
+  .is-signaling .mark-bits i:nth-child(n+7){animation-delay:310ms}
+  .is-signaling .mark-octet>span:first-child{animation:signature-reveal 245ms ease-out 165ms backwards}
+  .is-signaling .mark-name{animation:signature-reveal 295ms ease-out 250ms backwards}
+  @keyframes signature-signal{
+    0%{opacity:0;inset-inline-start:0}
+    18%,75%{opacity:1}
+    100%{opacity:0;inset-inline-start:calc(100% - 5px)}
+  }
+  @keyframes signature-bit{
+    40%{transform:scaleY(1.7);border-color:var(--signal)}
+  }
+  @keyframes signature-reveal{
+    from{opacity:.56;transform:translateY(3px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
+/* SVG نشان‌لاری، کپی پنجره‌سی و تاریخچه باشلیغی. */
+.icon-sprite{position:absolute}
+
+/* سایتین یازیسی؛ آدرس‌لر و کنسول مونواسپیس قالیر. */
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+
+/* باشلیقدا G نشانی و دامینین آدی. */
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 0 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.site-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.site-brand img{display:block;flex:none;border-radius:11px;border:1px solid var(--line)}
+.site-brand-text{display:grid;gap:2px;line-height:1.3}
+.site-brand-text bdi{justify-self:start;font-size:clamp(16px,3.2vw,26px);font-weight:800}
+.site-brand-text strong{color:var(--accent-ink)}
+.site-brand-text span{color:var(--muted);font-size:12px}
+.site-domain{border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--accent-ink);font:600 12px/1.5 var(--mono)}
+@media(min-width:760px){.site-head{padding:10px 0 18px;margin-bottom:16px}.site-brand img{width:54px;height:54px}}
+@media(max-width:400px){.site-brand img{width:42px;height:42px}.site-domain{padding-inline:7px}}
+.history-head{margin-bottom:0}
+.copy-title{font-size:16px}
+
+/* تمرینین شکلی تلفوندا دا اوخونسون. */
+.bit-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.bit-grid>span{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.bit-grid i{height:13px;border-radius:2px}
+.prefix-choices .btn{min-width:48px}
+.lesson-map summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer}
+.lesson-map summary::-webkit-details-marker{display:none}
+.lesson-map summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-inline-end:3px}
+.lesson-map[open] summary::after{transform:translateY(2px) rotate(225deg)}
+@media(max-width:499px){
+  .tabs .tab{flex-direction:column;gap:3px;min-height:48px;font-size:12px;line-height:1.3}
+  .tabs .tab .icon{display:block;width:16px;height:16px}
+  .class-banner{gap:12px;border-radius:20px;padding:16px}
+  .practice-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .practice-nav .tab{padding-inline:6px;white-space:normal}
+}
+
+/* مرور و شبیه‌ساز: آددیملار گؤرونسون، دویمه‌لرین دورومو بیلینسین. */
+.course-review{background:#362452;border-color:#9775b9;color:var(--night-ink)}
+.course-review:focus-visible{outline-color:var(--ice)}
+.review-card{max-width:850px;margin-inline:auto}
+#review-progress-label{display:block;margin-top:13px}
+.review-progress{display:block;width:100%;height:9px;margin-block:5px 0;accent-color:var(--blue)}
+.review-card .feedback:empty{margin:0;padding:0;border:0}
+.review-card .answer-options .btn{min-width:0;overflow-wrap:anywhere}
+.review-card .answer-options .btn[aria-disabled=true],.sim-actions .btn[aria-disabled=true]{cursor:default}
+.sim-actions .btn[aria-disabled=true]{background:var(--soft);color:var(--muted);border-color:var(--line)}
+.sim-count{margin-bottom:7px;color:var(--accent-ink);font-size:12px;font-weight:750}
+.sim-stage .terminal-log{counter-reset:trace var(--trace-offset,0)}
+.sim-stage .terminal-log :is(strong,small){overflow-wrap:anywhere}
+.diagram-strip b{overflow-wrap:anywhere}
+@media(max-width:499px){.sim-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sim-actions [data-sim-step=reset]{grid-column:1/-1}}
+
