@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="name">
+  <title id="name">GR Prefix</title>
+  <defs>
+    <linearGradient id="plate" x2="1" y2="1">
+      <stop stop-color="#351a54"/><stop offset=".48" stop-color="#1d0f32"/><stop offset="1" stop-color="#100b20"/>
+    </linearGradient>
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="29" y1="20" x2="73" y2="103">
+      <stop stop-color="#f1d6ff"/><stop offset=".34" stop-color="#c699ff"/><stop offset=".64" stop-color="#9460f5"/><stop offset="1" stop-color="#d5a8ff"/>
+    </linearGradient>
+    <linearGradient id="twist" gradientUnits="userSpaceOnUse" x1="13" y1="68" x2="64" y2="24">
+      <stop stop-color="#7131c1"/><stop offset=".56" stop-color="#a45df3"/><stop offset="1" stop-color="#dfb2ff"/>
+    </linearGradient>
+    <linearGradient id="wing" gradientUnits="userSpaceOnUse" x1="53" y1="42" x2="103" y2="100">
+      <stop stop-color="#a977f3"/><stop offset=".45" stop-color="#e9cdff"/><stop offset="1" stop-color="#9259e9"/>
+    </linearGradient>
+    <linearGradient id="signal" x2="0.4" y2="1">
+      <stop stop-color="#fff0aa"/><stop offset="1" stop-color="#ffb33f"/>
+    </linearGradient>
+  </defs>
+  <path id="tab-plate" fill="url(#plate)" stroke="#503366" stroke-width="2" d="M20 2H111L126 17V109L109 126H17L2 111V20Z"/>
+  <!-- Two folded ribbons share a forward slash, as in a CIDR prefix. -->
+  <path fill="url(#wing)" d="M36 59 55 38H92L109 52 105 68 92 78 116 104H96L72 78 77 63H89L95 58 96 55 90 50H60L51 59Z"/>
+  <path fill="#f5e3ff" d="M55 38H92L109 52 91 41H55L36 59Z"/>
+  <path fill="#7546b8" d="M92 78 116 104 105 98 87 78 105 68Z"/>
+  <path fill="url(#ribbon)" d="M91 18 78 32H51Q32 32 28 50L24 74Q22 90 39 90H57L62 77H39L50 62H81L69 95 59 105H36Q5 105 9 76L13 49Q18 18 48 18Z"/>
+  <path fill="url(#twist)" d="M9 76 13 49Q18 18 48 18H72Q38 28 22 50 13 62 9 76Z"/>
+  <path fill="#dfb0ff" d="M9 76Q10 86 26 94L50 105H36Q7 105 9 76Z"/>
+  <path fill="url(#signal)" d="M73 63H83L71 95 59 105Z"/>
+</svg>

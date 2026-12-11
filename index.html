@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Rakham Prefix · کلاس و آزمایشگاه مبانی شبکه</title>
+<meta name="description" content="جزوه و آزمایشگاه تعاملی مبانی شبکه؛ از لایه‌ها و آدرس‌دهی IP تا سوئیچینگ، مسیریابی، TCP/UDP، DNS و DHCP.">
+<link rel="icon" type="image/png" sizes="96x96" href="grprefix-mark.png?v=gr-ribbon">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon-gr.svg?v=gr-ribbon">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- دویمه‌لرده یئنه ایشلنه‌ن SVG نشان‌لاری. -->
+<svg width="0" height="0" class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M5 12h5c4 0 5-7 10-7m-10 7c4 0 5 7 10 7M17 2l3 3-3 3m0 8 3 3-3 3"/><circle cx="3" cy="12" r="1"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-7 5h.1m5.9 0h.1M9 16h.1m5.9 0h.1"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6v14m0-14c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/></symbol>
+</svg>
+<main class="wrap">
+ <!-- سایتین باشلیغی بوتون بؤلوم‌لرده گؤرونور. -->
+ <header class="site-head">
+  <div class="site-brand">
+   <img src="favicon-gr.svg?v=gr-ribbon" width="48" height="48" alt="">
+   <div class="site-brand-text"><bdi lang="en" dir="ltr">Golden Rakham <strong>Prefix</strong></bdi><span>کلاس و آزمایشگاه شبکه</span></div>
+  </div>
+  <span class="site-domain" lang="en" dir="ltr">grprefix.ir</span>
+ </header>
+ <nav class="tabs" aria-label="بخش‌های برنامه">
+  <button class="tab" type="button" aria-pressed="true" data-tab="learn"><svg class="icon"><use href="#i-book"/></svg>کلاس</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="practice"><svg class="icon"><use href="#i-calc"/></svg>آزمایشگاه</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="guide"><svg class="icon"><use href="#i-code"/></svg>مرجع</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="history"><svg class="icon"><use href="#i-clock"/></svg>تاریخچه</button>
+ </nav>
+ <!-- کلاس: درس یولو، تمرین و ایلرله‌مه. -->
+ <section id="panel-learn" aria-label="کلاس شبکه">
+  <header class="class-banner">
+   <div>
+    <div class="class-kicker">دورهٔ عملی · از اترنت تا سرویس‌های شبکه</div>
+    <h1>مبانی شبکه را با آزمایش یاد بگیر</h1><p>از لایه‌ها و آدرس‌دهی IP شروع کن، انتخاب مسیر بسته را تمرین کن و ببین سوئیچ، TCP، DNS و DHCP چه نقشی دارند.</p>
+   </div>
+   <div class="class-side">
+    <div class="prefix-sample" role="img" aria-label="نمونهٔ ۱۹۲٫۱۶۸٫۱٫۳۴ با پیشوند ۲۴: سه بخش اول شبکه‌اند و بخش آخر میزبان است.">
+     <div class="sample-caption" dir="ltr" aria-hidden="true"><span>IPv4</span><b>/24</b></div>
+     <div class="sample-octets" dir="ltr" aria-hidden="true"><span>192</span><span>168</span><span>1</span><span>34</span><small>شبکه</small><small>میزبان</small></div>
+    </div>
+    <div class="course-meter"><label id="course-label" for="course-progress">پیشرفت دوره</label><progress id="course-progress" value="0" max="13"></progress></div>
+    <button class="btn course-review" type="button" data-review-start>آزمون مرور دوره<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+   </div>
+  </header>
+  <div class="class-grid">
+   <details id="lesson-map" class="card lesson-map"><summary id="map-label">مسیر یادگیری</summary><ol id="lesson-links" class="lesson-links"></ol></details>
+   <article class="card lesson" id="lesson-content" aria-labelledby="lesson-title"></article>
+  </div>
+ </section>
+ <!-- مرور: سوآل، جوابین سببینی گؤسترمه و یئندن سیناماق. -->
+ <section id="panel-review" aria-labelledby="review-title" hidden>
+  <article class="card lesson review-card">
+   <div class="lesson-tag">آزمون مرور دوره</div>
+   <h2 id="review-title" tabindex="-1">از فریم تا نام‌گشایی</h2>
+   <p class="lesson-lead">آدرس‌دهی، مسیریابی و پروتکل‌های پایه را یک‌جا محک بزن. پاسخ هر سؤال همراه با توضیح است.</p>
+   <label id="review-progress-label" class="help" for="review-progress">پیشرفت آزمون</label>
+   <progress id="review-progress" class="review-progress" value="0" max="10"></progress>
+   <div id="review-content"></div>
+   <div class="lesson-actions"><button class="btn" type="button" data-return="learn">بازگشت به کلاس</button></div>
+  </article>
+ </section>
+ <!-- آزمایشگاه: شبکه حسابی، کلاس، بؤلگو و چئوْیرمه. -->
+ <nav id="practice-nav" class="practice-nav" aria-label="تمرین عملی" hidden>
+  <button class="tab" type="button" aria-pressed="true" data-tab="calc">محاسبهٔ شبکه</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="classes">کلاس‌های IP</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="split">تقسیم زیرشبکه</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="tools">تبدیل و بازه‌ها</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="route">مسیریابی IPv4</button>
+  <button class="tab" type="button" aria-pressed="false" data-tab="network">شبیه‌ساز پروتکل‌ها</button>
+ </nav>
+ <section id="panel-calc" class="workspace" hidden>
+  <div class="card">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-net"/></svg></div><div><h2>ورودی شبکه</h2><p>آدرس تکی یا آدرس همراه با پیشوند</p></div></div>
+   <form id="calc-form" novalidate>
+    <div class="field"><label for="address">آدرس IP یا CIDR</label><input class="input mono" id="address" placeholder="192.168.1.34/24" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" required></div>
+    <div class="field"><label for="prefix">پیشوند یا ماسک <span class="optional">اختیاری</span></label><input class="input mono" id="prefix" placeholder="24 / 255.255.255.0" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="prefix-help"><p class="help" id="prefix-help">اگر پیشوند را در خود آدرس نوشته‌اید، این فیلد را خالی بگذارید. برای وایلدکارد از <bdi class="mono">~0.0.0.255</bdi> استفاده کنید.</p></div>
+    <p class="error" id="calc-error" role="alert" hidden></p>
+    <button class="btn primary" type="submit"><svg class="icon"><use href="#i-calc"/></svg>محاسبه شبکه</button>
+   </form>
+  </div>
+  <div class="card result" id="calc-out" tabindex="-1" aria-label="نتیجهٔ محاسبه"><div class="empty"><div><div class="badge-icon"><svg class="icon"><use href="#i-net"/></svg></div><strong>نتیجهٔ شبکه اینجا نمایش داده می‌شود</strong><p>آدرس را وارد کنید و «محاسبه شبکه» را بزنید.</p></div></div></div>
+ </section>
+ <section id="panel-classes" class="workspace" hidden>
+  <div class="card">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-net"/></svg></div><div><h2>کلاس‌های IPv4</h2><p>ماسک تاریخی را با پیشوند CIDR مقایسه کنید.</p></div></div>
+   <form id="classes-form" novalidate>
+    <div class="field"><label for="class-address">آدرس IPv4 یا CIDR</label><input class="input mono" id="class-address" placeholder="172.16.5.34/24" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="class-help" required><p class="help" id="class-help">بدون پیشوند، فقط کلاس تاریخی بررسی می‌شود. برای مقایسه، بعد از آدرس پیشوندی مثل <bdi class="mono">/24</bdi> بنویسید.</p></div>
+    <p class="error" id="classes-error" role="alert" hidden></p>
+    <button class="btn primary" type="submit"><svg class="icon"><use href="#i-calc"/></svg>تشخیص و محاسبهٔ کلاس</button>
+   </form>
+  </div>
+  <div class="card result" id="classes-out" tabindex="-1" aria-label="نتیجهٔ کلاس IPv4"></div>
+ </section>
+ <section id="panel-split" class="workspace" hidden>
+  <div class="card">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-split"/></svg></div><div><h2>تقسیم زیرشبکه</h2><p>ساخت زیرشبکه از یک بلوک CIDR</p></div></div>
+   <form id="split-form" novalidate>
+    <div class="field"><label for="base">شبکهٔ پایه (CIDR)</label><input class="input mono" id="base" placeholder="10.0.0.0/24" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" required></div>
+    <div class="field"><label for="split-mode">روش تقسیم</label><select class="input" id="split-mode"><option value="prefix">هم‌اندازه با پیشوند جدید</option><option value="count">هم‌اندازه با تعداد زیرشبکه</option><option value="vlsm">اندازه‌های مختلف (VLSM برای IPv4)</option></select></div>
+    <div class="field" id="split-prefix-field"><label for="child-prefix">طول پیشوند جدید</label><input class="input mono" id="child-prefix" inputmode="numeric" placeholder="26" maxlength="4"></div>
+    <div class="field" id="split-count-field" hidden><label for="child-count">حداقل تعداد زیرشبکه</label><input class="input mono" id="child-count" inputmode="numeric" placeholder="4" maxlength="40"><p class="help">تعداد بلوک‌های هم‌اندازه به توان بعدی ۲ گرد می‌شود.</p></div>
+    <div class="field" id="split-vlsm-field" hidden><label for="demands">تعداد میزبان‌ها</label><textarea class="input textline" id="demands" placeholder="اداری: ۵۰&#10;مهمان: ۲۰" maxlength="6000" spellcheck="false"></textarea><p class="help">هر خط: تعداد میزبان، یا نام و تعداد با «:». برای هر زیرشبکه، آدرس شبکه و برادکست رزرو می‌شود.</p></div>
+    <p class="error" id="split-error" role="alert" hidden></p>
+    <button class="btn primary" type="submit"><svg class="icon"><use href="#i-split"/></svg>ساخت زیرشبکه‌ها</button>
+   </form>
+  </div>
+  <div class="card result" id="split-out" tabindex="-1" aria-label="نتیجهٔ تقسیم"><div class="empty"><div><div class="badge-icon"><svg class="icon"><use href="#i-split"/></svg></div><strong>زیرشبکه‌ها هنوز ساخته نشده‌اند</strong><p>شبکهٔ پایه و روش تقسیم را مشخص کنید.</p></div></div></div>
+ </section>
+ <section id="panel-tools" class="workspace" hidden>
+  <div class="card">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-tool"/></svg></div><div><h2>ابزارهای آدرس و بازه</h2><p>تبدیل، بررسی عضویت و ادغام بلوک‌ها</p></div></div>
+   <form id="tools-form" novalidate>
+    <div class="field"><label for="tool-mode">نوع عملیات</label><select class="input" id="tool-mode"><option value="convert">تبدیل فرمت IP</option><option value="membership">بررسی عضویت IP در شبکه</option><option value="summarize">تبدیل بازه به CIDR و ادغام</option></select></div>
+    <div id="tool-convert-fields">
+     <div class="field"><label for="convert-family">نسخهٔ آدرس</label><select class="input" id="convert-family" dir="ltr"><option value="4">IPv4</option><option value="6">IPv6</option></select></div>
+     <div class="field"><label for="convert-input">آدرس یا مقدار عددی</label><input class="input mono" id="convert-input" placeholder="192.168.1.34" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180"><p class="help">آدرس معمولی، عدد ده‌دهی، هگز با <bdi class="mono">0x</bdi> یا باینری با <bdi class="mono">0b</bdi> را وارد کنید.</p></div>
+    </div>
+    <div id="tool-membership-fields" hidden>
+     <div class="field"><label for="member-ip">آدرس IP</label><input class="input mono" id="member-ip" placeholder="192.168.1.34" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></div>
+     <div class="field"><label for="member-net">شبکه (CIDR)</label><input class="input mono" id="member-net" placeholder="192.168.1.0/24" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128"></div>
+    </div>
+    <div id="tool-summarize-fields" hidden>
+     <div class="field"><label for="ranges">آدرس‌ها، بازه‌ها یا بلوک‌ها</label><textarea class="input mono" id="ranges" placeholder="192.168.0.10 - 192.168.0.29&#10;192.168.1.0/24" maxlength="12000" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p class="help">هر خط یک IP، CIDR یا بازه با خط تیره. ورودی‌های IPv4 و IPv6 جداگانه ادغام می‌شوند.</p></div>
+    </div>
+    <p class="error" id="tools-error" role="alert" hidden></p>
+    <button class="btn primary" type="submit"><svg class="icon"><use href="#i-tool"/></svg><span id="tools-action">تبدیل آدرس</span></button>
+   </form>
+  </div>
+  <div class="card result" id="tools-out" tabindex="-1" aria-label="نتیجهٔ ابزار"><div class="empty"><div><div class="badge-icon"><svg class="icon"><use href="#i-code"/></svg></div><strong>نتیجهٔ ابزار</strong><p>یک عملیات را انتخاب کنید و ورودی آن را بنویسید.</p></div></div></div>
+ </section>
+ <!-- مسیریابی: یالنیز ایلک آددیمی، اَل ایله یازیلان جدولدان تاپ. -->
+ <section id="panel-route" class="workspace" hidden>
+  <div class="card">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-split"/></svg></div><div><h2>بسته به کدام سمت می‌رود؟</h2><p>یک رابط IPv4، یک مقصد و مسیرهای اختیاری؛ بدون ارسال بسته</p></div></div>
+   <form id="route-form" novalidate>
+    <div class="field"><label for="route-source">یک آدرس IPv4/CIDR مثل <bdi class="mono">192.168.1.34/24</bdi></label><input class="input mono" dir="ltr" id="route-source" placeholder="192.168.1.34/24" autocomplete="off" spellcheck="false" maxlength="64" required></div>
+    <div class="field"><label for="route-dest">آدرس مقصد</label><input class="input mono" dir="ltr" id="route-dest" placeholder="203.0.113.42" autocomplete="off" spellcheck="false" maxlength="32" required></div>
+    <div class="field"><label for="route-gateway">دروازهٔ پیش‌فرض <span class="optional">اختیاری</span></label><input class="input mono" dir="ltr" id="route-gateway" placeholder="192.168.1.1" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="route-gateway-help"><p class="help" id="route-gateway-help">آدرس روتر باید با آدرس دستگاه فرق داشته باشد و در زیرشبکهٔ همین رابط باشد.</p></div>
+    <div class="field"><label for="route-static">مسیرهای ایستا <span class="optional">اختیاری</span></label><textarea class="input mono" dir="ltr" id="route-static" rows="3" maxlength="2400" placeholder="203.0.113.0/24 192.168.1.2" spellcheck="false" aria-describedby="route-static-help"></textarea><p class="help" id="route-static-help">هر خط: پیشوند شبکهٔ مقصد، یک فاصله، سپس IP روترِ گام بعدی. مسیر <bdi class="mono">0.0.0.0/0</bdi> را در فیلد دروازهٔ پیش‌فرض تعریف کنید.</p></div>
+    <p class="error" id="route-error" role="alert" hidden></p>
+    <button type="submit" class="btn primary">بررسی مسیر</button>
+   </form>
+   <div class="examples" aria-label="نمونه‌های مسیریابی"><button type="button" class="btn" data-example="routeLocal">مقصد محلی</button> <button type="button" class="btn" data-example="routeDefault">دروازهٔ پیش‌فرض</button> <button type="button" class="btn" data-example="routeSpecific">مسیرهای هم‌پوشان</button></div>
+  </div>
+  <div class="card result" id="route-out" tabindex="-1" aria-label="نتیجهٔ مسیریابی"></div>
+ </section>
+ <!-- پروتکول‌لارین گئدیشینی آددیم‌آددیم گؤستر؛ آغا گؤندریش یوخدور. -->
+ <section id="panel-network" class="workspace" aria-label="شبیه‌ساز پروتکل‌ها" hidden>
+  <div class="card">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-net"/></svg></div><div><h2 id="network-title" tabindex="-1">شبیه‌ساز پروتکل‌ها</h2><p>مفهوم و سناریو را انتخاب کن و پیام‌ها را گام‌به‌گام دنبال کن.</p></div></div>
+   <div class="field"><label for="network-topic">مفهوم</label><select class="input" id="network-topic"></select></div>
+   <div class="field"><label for="network-case">سناریو</label><select class="input" id="network-case"></select></div>
+   <p class="help" id="network-intro"></p>
+   <p class="result-note">همهٔ آدرس‌ها و پیام‌ها نمونه‌اند. هیچ بسته یا درخواست واقعی به شبکه ارسال نمی‌شود.</p>
+   <div class="lesson-actions"><button type="button" class="btn" id="network-lesson">درس مرتبط</button></div>
+  </div>
+  <div class="card">
+   <div class="result-head"><h2>کنسول شبیه‌سازی</h2><div id="network-copy"></div></div>
+   <div class="sim-stage" id="network-step" aria-live="polite" aria-atomic="true"></div>
+   <div class="lesson-actions sim-actions">
+    <button type="button" class="btn" data-sim-step="prev" aria-controls="network-step">گام قبل</button>
+    <button type="button" class="btn primary" data-sim-step="next" aria-controls="network-step">گام بعد</button>
+    <button type="button" class="btn" data-sim-step="reset" aria-controls="network-step">از ابتدا</button>
+   </div>
+  </div>
+ </section>
+  <!-- بو دستگاهدا ساخْلانان حساب‌لار. -->
+ <section id="panel-history" hidden>
+  <div class="card">
+   <div class="result-head"><div class="card-head history-head"><div class="badge-icon"><svg class="icon"><use href="#i-clock"/></svg></div><div><h2>تاریخچهٔ محاسبه</h2><p>آخرین محاسبه‌های شبکه روی همین دستگاه</p></div></div><button type="button" id="ask-clear" class="btn warn" hidden>پاک کردن</button></div>
+   <div class="confirm-row" id="history-confirm" hidden><p>همهٔ محاسبه‌های ذخیره‌شده پاک شوند؟</p><button id="clear-history" class="btn warn" type="button">بله، پاک کن</button> <button id="cancel-clear" class="btn" type="button">انصراف</button></div>
+   <div id="history-list"><p class="help">هنوز محاسبه‌ای ذخیره نشده است.</p></div>
+  </div>
+ </section>
+ <!-- قایدالار، مثال‌لار و شاهسون تورکجه‌سی راهنمایی. -->
+ <section id="panel-guide" hidden>
+  <article class="card guide">
+   <div class="card-head"><div class="badge-icon"><svg class="icon"><use href="#i-book"/></svg></div><div><h2>دفترچهٔ راهنما</h2><p>آدرس‌دهی، مسیریابی و شبیه‌سازی پروتکل‌های پایه</p></div></div>
+   <p class="guide-intro">هر بخش فرمول و نمونه دارد. دکمهٔ «بارگذاری نمونه» فرم مربوط را پر می‌کند؛ برای اجرای آن، دکمهٔ محاسبهٔ همان فرم را بزنید.</p>
+   <details open><summary>۰۱ · محاسبهٔ شبکه و خواندن کنسول</summary><div class="guide-body">
+    <p>آدرس را به‌صورت <bdi class="mono">192.168.1.34/24</bdi> وارد کنید، یا پیشوند را جداگانه بنویسید. در IPv4 می‌توانید به‌جای پیشوند از ماسک <bdi class="mono">255.255.255.0</bdi> یا وایلدکارد <bdi class="mono">~0.0.0.255</bdi> استفاده کنید. اگر پیشوند ندهید، آدرس تکی در نظر گرفته می‌شود: <bdi class="mono">/32</bdi> یا <bdi class="mono">/128</bdi>.</p>
+    <p>کنسول تعداد بیت‌های میزبان، ساخت ماسک، عملیات بیتی و شمارش آدرس‌ها را به‌ترتیب نشان می‌دهد. <bdi class="mono">IP AND mask</bdi> ابتدای بلوک را می‌دهد؛ <bdi class="mono">network OR wildcard</bdi> انتهای بلوک را. تعداد آدرس‌ها برابر ۲ به توان تعداد بیت‌های میزبان است.</p>
+    <p>در IPv4 تا <bdi class="mono">/30</bdi> آدرسِ ابتدا و انتها برای شبکه و برادکست کنار گذاشته می‌شوند. در پیوند نقطه‌به‌نقطهٔ <bdi class="mono">/31</bdi> هر دو آدرس قابل‌استفاده‌اند و <bdi class="mono">/32</bdi> یک آدرس است. IPv6 برادکست ندارد؛ شمارش برنامه اندازهٔ کل بلوک را نشان می‌دهد، نه تعداد دستگاه‌های قابل‌اختصاص در یک طرح خاص.</p>
+    <button class="btn" type="button" data-example="calc4">بارگذاری نمونهٔ IPv4</button> <button class="btn" type="button" data-example="calc6">بارگذاری نمونهٔ IPv6</button>
+   </div></details>
+   <details><summary>۰۲ · تقسیم به زیرشبکه‌های هم‌اندازه</summary><div class="guide-body">
+    <p>شبکهٔ پایه را همراه پیشوند بنویسید. تغییر <bdi class="mono">10.0.0.0/24</bdi> به <bdi class="mono">/26</bdi> یعنی ۲ بیت بیشتر برای پیشوند؛ بنابراین ۴ بلوکِ ۶۴ آدرسی ساخته می‌شود.</p>
+    <p>در حالت «تعداد زیرشبکه»، درخواست ۳ به نزدیک‌ترین توانِ ۲ که کمتر از ۳ نباشد گرد می‌شود؛ پس باز هم ۴ بلوک می‌گیرید. کنسول فرمول و چگونگی محاسبهٔ ابتدای اولین ردیف صفحهٔ فعلی را نشان می‌دهد.</p>
+    <button class="btn" type="button" data-example="splitPrefix">بارگذاری نمونهٔ پیشوند</button> <button class="btn" type="button" data-example="splitCount">بارگذاری نمونهٔ تعداد</button>
+   </div></details>
+   <details><summary>۰۳ · زیرشبکه‌های با اندازهٔ متفاوت (VLSM)</summary><div class="guide-body">
+    <p>این حالت فقط برای IPv4 است. در هر خط، تعداد میزبان یا «نام: تعداد» بنویسید. برنامه ۲ آدرس رزرو را به هر درخواست اضافه می‌کند، اندازه را به توان مناسب ۲ می‌رساند و بلوک‌ها را از بزرگ‌ترین به کوچک‌ترین می‌چیند. اگر ظرفیت کافی نباشد، خطا می‌گیرید.</p>
+    <pre>اداری: ۵۰
+مهمان: ۲۰</pre><p>در این نمونه، به‌ترتیب یک بلوک ۶۴ و یک بلوک ۳۲ آدرسی لازم است.</p>
+    <button class="btn" type="button" data-example="splitVlsm">بارگذاری نمونهٔ VLSM</button>
+   </div></details>
+   <details><summary>۰۴ · تبدیل فرمت و آدرس معکوس</summary><div class="guide-body">
+    <p>نسخه را انتخاب کنید، سپس یک IP، عدد ده‌دهی، هگز با <bdi class="mono">0x</bdi> یا باینری با <bdi class="mono">0b</bdi> وارد کنید. برای نمونه، <bdi class="mono">0xC0A80122</bdi> در IPv4 برابر <bdi class="mono">192.168.1.34</bdi> است.</p>
+    <p>خروجی قالب استاندارد، مقدار عددی، باینری، نوع آدرس و نام PTR را دارد؛ برای IPv6 نمایش کامل و در صورت وجود، آدرس IPv4 نگاشت‌شده هم نشان داده می‌شود. PTR فقط از روی آدرس ساخته می‌شود؛ برنامه از DNS استعلام نمی‌گیرد.</p>
+    <button class="btn" type="button" data-example="convert">بارگذاری نمونهٔ تبدیل</button>
+   </div></details>
+   <details><summary>۰۵ · بررسی عضویت و ادغام بازه‌ها</summary><div class="guide-body">
+    <p>برای عضویت، یک IP و یک شبکهٔ CIDR از همان نسخه وارد کنید. برنامه آدرس را با دو سر بازه مقایسه می‌کند. عضویت لزوماً به معنی قابل‌اختصاص‌بودن به میزبان نیست؛ آدرس شبکه و برادکست هم می‌توانند داخل بازه باشند.</p>
+    <p>برای ادغام، هر خط یک IP، یک CIDR یا یک بازهٔ ابتدا–انتها است. بازه‌های همپوشان یا مجاورِ هر نسخه یکی می‌شوند؛ سپس بزرگ‌ترین بلوک هم‌ترازِ جاگیر در بازه، قدم‌به‌قدم انتخاب می‌شود. فهرست CIDRها دقیق است، اما «بلوک پوشاننده» ممکن است آدرس‌های اضافه داشته باشد.</p>
+    <pre class="mono">192.0.2.8 - 192.0.2.15
+192.0.2.16/28</pre>
+    <button class="btn" type="button" data-example="member">بارگذاری نمونهٔ عضویت</button> <button class="btn" type="button" data-example="summary">بارگذاری نمونهٔ ادغام</button>
+   </div></details>
+   <details><summary>۰۶ · کپی، صفحه‌بندی و تاریخچه</summary><div class="guide-body">
+    <p>«کپی نتیجه» خروجی را برمی‌دارد. برای تقسیم‌های طولانی، دکمهٔ کپیِ بالای نتیجه فقط صفحهٔ جاری را کپی می‌کند؛ در ادغام، «کپی همهٔ CIDRها» همهٔ بلوک‌ها را می‌گیرد. آیکون کپی کنار هر ردیف فقط همان CIDR را کپی می‌کند. اگر کپی خودکار در دسترس نباشد، متن قابل انتخاب نمایش داده می‌شود.</p>
+    <p>تاریخچه تا ۳۰ محاسبهٔ اخیرِ بخش «محاسبه» را روی همین دستگاه نگه می‌دارد. روی هر ردیف بزنید تا دوباره محاسبه شود. برای حذف همه، «پاک کردن» و سپس تأیید را بزنید. ارقام فارسی و عربی در ورودی پذیرفته می‌شوند.</p>
+   </div></details>
+   <details><summary>۰۷ · واژه‌نامه و خطاهای رایج</summary><div class="guide-body"><dl>
+    <dt>پیشوند / CIDR</dt><dd>عدد بعد از اسلش تعداد بیت‌های ثابت شبکه است: ۰ تا ۳۲ در IPv4 و ۰ تا ۱۲۸ در IPv6. طولانی‌تر شدن پیشوند یعنی بلوک کوچک‌تر.</dd>
+    <dt>ماسک و وایلدکارد</dt><dd>ماسک در بیت‌های شبکه ۱ و در بیت‌های میزبان ۰ دارد. وایلدکارد وارون آن است. در ورودی IPv4 بیت‌های ماسک باید پیوسته باشند و برای وایلدکارد باید <bdi class="mono">~</bdi> اول آن بیاید.</dd>
+    <dt>آدرس شبکه و برادکست</dt><dd>آدرس شبکه اولین عضو بلوک است. در IPv4 معمولی، آخرین عضو آدرس برادکست است.</dd>
+    <dt>قالب IPv4 و IPv6</dt><dd>در IPv4 چهار بخشِ ۰ تا ۲۵۵ بدون صفر ابتدایی بنویسید. در IPv6 فقط یک‌بار می‌توان از <bdi class="mono">::</bdi> برای کوتاه کردن گروه‌های صفر استفاده کرد.</dd>
+   </dl><p>اگر ورودی رد شد، بررسی کنید پیشوند را دوبار وارد نکرده‌اید، ابتدا از انتهای بازه بزرگ‌تر نیست و پیشوند تقسیم از پیشوند پایه کوتاه‌تر نیست.</p></div></details>
+   <details><summary>۰۸ · کلاس‌های تاریخی IPv4 و تفاوت با CIDR</summary><div class="guide-body">
+    <p>در روش قدیمی، بیت‌های آغازینِ آدرس کلاس را تعیین می‌کردند. کلاس A با اکتت اول ۱ تا ۱۲۶ ماسک پیش‌فرض <bdi class="mono">/8</bdi> داشت؛ کلاس B (۱۲۸ تا ۱۹۱) <bdi class="mono">/16</bdi> و کلاس C (۱۹۲ تا ۲۲۳) <bdi class="mono">/24</bdi>. اکتت اول ۰ و ۱۲۷ الگوی بیتی A دارند اما برای شبکه‌های عادی کلاس A استفاده نمی‌شوند.</p>
+    <p>کلاس D (۲۲۴ تا ۲۳۹) برای چندپخشی و کلاس E (۲۴۰ تا ۲۵۵) رزروشده‌اند و ماسک پیش‌فرض شبکهٔ عادی ندارند. برای نمونه، <bdi class="mono">255.255.255.255</bdi> با اینکه الگوی E دارد، برادکست محدود است.</p>
+    <p>در CIDR امروزی خودِ پیشوند محدوده را تعیین می‌کند، نه کلاس: برای <bdi class="mono">172.16.5.34/24</bdi> بلوک CIDR برابر <bdi class="mono">172.16.5.0/24</bdi> است، ولی بلوک تاریخی کلاس B برابر <bdi class="mono">172.16.0.0/16</bdi>. IPv6 کلاس A تا E ندارد.</p>
+    <button class="btn" type="button" data-example="classB">بارگذاری نمونهٔ کلاس B</button>
+   </div></details>
+   <details><summary>۰۹ · دروازهٔ پیش‌فرض و انتخاب مسیر</summary><div class="guide-body">
+    <p>در آزمایشگاه مسیریابی، پیشوند رابط یک مسیر مستقیم می‌سازد. دروازهٔ پیش‌فرض مسیر <bdi class="mono">0.0.0.0/0</bdi> را اضافه می‌کند؛ این مسیر با همهٔ مقصدها منطبق است، اما فقط وقتی برنده می‌شود که مسیر منطبقِ مشخص‌تری نباشد.</p>
+    <p>برای مقصد <bdi class="mono">203.0.113.42</bdi> هم <bdi class="mono">203.0.113.0/24</bdi> و هم <bdi class="mono">203.0.113.0/25</bdi> منطبق‌اند. <bdi class="mono">/25</bdi> طولانی‌تر است و برنده می‌شود. در این مدلِ تک‌رابطی، اگر مسیر مستقیم و ایستا پیشوند یکسان داشته باشند، مسیر مستقیم ترجیح دارد.</p>
+    <p>اگر مقصد آدرس خود دستگاه باشد، گام بعدی لازم نیست. اگر هیچ مسیری منطبق نباشد و دروازهٔ پیش‌فرض هم نداشته باشیم، این مدل «مسیر منطبق پیدا نشد» نشان می‌دهد. این تمرین فقط تصمیمِ گام اول برای تک‌پخشی IPv4 را نشان می‌دهد؛ نه دسترسی واقعی به روتر، نه مسیر کامل و نه رسیدن بسته به مقصد.</p>
+    <button class="btn" type="button" data-example="routeDefault">بارگذاری نمونهٔ دروازه</button> <button class="btn" type="button" data-example="routeSpecific">بارگذاری نمونهٔ انتخاب مسیر</button>
+   </div></details>
+   <details><summary>۱۰ · لایه‌ها، سوئیچ و پروتکل‌های پایه</summary><div class="guide-body">
+    <p>مدل‌های OSI و TCP/IP وظیفه‌های شبکه را جدا می‌کنند. در ارسال روی اترنت، دادهٔ برنامه در سگمنت TCP یا دیتاگرام UDP، سپس در بستهٔ IP و در نهایت در فریم اترنت قرار می‌گیرد.</p>
+    <p>سوئیچ از MAC مبدأ یاد می‌گیرد و با MAC مقصد تصمیم می‌گیرد فریم از کدام پورت خارج شود. میزبان IPv4 از ARP برای یافتن MAC گام بعدی استفاده می‌کند؛ گام بعدی می‌تواند مقصد محلی یا روتر باشد.</p>
+    <p>TCP جریان بایت مرتب و قابل‌اتکا می‌دهد؛ UDP تحویل یا ترتیب را تضمین نمی‌کند. DNS نام را به رکوردهایی مانند A یا AAAA نگاشت می‌کند. DHCPv4 آدرس و تنظیمات شبکه را به‌صورت اجاره می‌دهد.</p>
+    <button type="button" class="btn" data-scenario="layers">باز کردن شبیه‌ساز لایه‌ها</button>
+   </div></details>
+   <details><summary>۱۱ · راهنمای ترکی شاهسون</summary><div class="guide-body">
+    <p class="help">پیش‌نویس به ترکی آذربایجانیِ ایران؛ واژه‌ها و تلفظ در میان شاخه‌های شاهسون یکسان نیست.</p>
+    <div lang="az-Arab-IR" dir="rtl">
+     <p>«آزمایشگاه»ا گئر، «محاسبهٔ شبکه»نی سئچ. <bdi class="mono">192.168.1.34/24</bdi> یاز، سونرا «محاسبه شبکه» دویمه‌سینه باس. نتیجه‌ده شبکه آدرسی‌نی، ماسکی و آدرس آرالیغینی گؤره‌جک‌سن.</p>
+     <p>«کلاس‌های IP»ده <bdi class="mono">172.16.5.34/24</bdi> یاز. بو آدرسین اَسکی کلاسی <bdi class="mono">B</bdi>دیر، اَسکی پیشوندی <bdi class="mono">/16</bdi>دیر. یازدیغین <bdi class="mono">/24</bdi> آیری حسابلانیر. ایندی شبکه‌نین آرالیغینی کلاس یوخ، یازیلان پیشوند معیّن ائدیر.</p>
+     <p>شبکه‌نی بؤلمک اوچون «تقسیم زیرشبکه»نی سئچ. آدرسی باشقا شکله چئوئیرمک، بیر آدرسین شبکه‌نین ایچینده اولدوغونو یوخلاماق، یا آرالیقلاری بیرلشدیرمک اوچون «تبدیل و بازه‌ها»یا گئر.</p>
+     <p>«کلاس»دا درس اوخو، سوآلا جواب وئر؛ سونرا «امتحان در آزمایشگاه» دویمه‌سی‌نه باس. قاباقکی شبکه حسابلامالارینی «تاریخچه»ده گؤره بیلرسن.</p>
+    </div>
+    <button class="btn" type="button" data-example="classB">بارگذاری نمونهٔ کلاس B</button>
+   </div></details>
+  </article>
+ </section>
+ <!-- اثرین ایمضاسی: ایکی بایتین بیت‌لری و هگزله ASCII آراسی دَییشمه. -->
+ <footer class="closing">
+  <button class="maker-mark" id="signature" type="button" aria-pressed="false" aria-labelledby="signature-label" aria-describedby="signature-name signature-hint">
+   <span class="mark-label" id="signature-label">امضای اثر</span>
+   <bdi class="mark-name" id="signature-name" lang="en">Golden Rakham</bdi>
+   <span class="mark-code" dir="ltr" lang="en" aria-hidden="true">
+    <span class="mark-route">
+     <span class="mark-rail"><span class="mark-signal"></span></span>
+     <span class="mark-octet"><span id="signature-byte-1">47</span><span class="mark-bits"><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+     <span class="mark-slash">/</span>
+     <span class="mark-octet"><span id="signature-byte-2">52</span><span class="mark-bits"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></span></span>
+     <span class="mark-rail"><span class="mark-signal"></span></span>
+    </span>
+    <span class="mark-formats"><span class="mark-hex">HEX</span><span class="mark-swap">↔</span><span class="mark-ascii">ASCII</span></span>
+   </span>
+  </button>
+  <p class="footer"><span class="status-dot" aria-hidden="true"></span>محاسبه روی دستگاه شما انجام می‌شود</p>
+  <span id="signature-hint" class="signature-sr">جابه‌جایی بین کد هگز و حروف امضا</span>
+  <span id="signature-announcement" class="signature-sr" role="status" dir="auto"></span>
+ </footer>
+</main>
+<!-- بیلدیریش و اَل ایله کپی پنجره‌سی. -->
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="copy-dialog" aria-labelledby="copy-title"><h2 id="copy-title" class="copy-title">متن آمادهٔ کپی</h2><p class="help">اگر کپی خودکار در دسترس نیست، متن زیر را کپی کنید.</p><textarea id="copy-manual" class="input mono" aria-label="متن آمادهٔ کپی" readonly></textarea><form method="dialog"><button type="submit" class="btn">بستن</button></form></dialog>
+<script src="fundamentals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
